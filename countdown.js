@@ -3,6 +3,7 @@
     const minutes = document.getElementById("minutes");
     const seconds = document.getElementById("seconds");
     const milliseconds = document.getElementById("milliseconds");
+    const currentTime = document.getElementById("current-time");
     const targetTime = document.getElementById("target-time");
     const headingTargetTime = document.getElementById("heading-target-time");
     const targetError = document.getElementById("target-error");
@@ -83,12 +84,25 @@
         return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日 ${date.getHours()}時${pad(date.getMinutes())}分`;
     }
 
+    function renderCurrentTime() {
+        const now = new Date();
+        currentTime.dateTime = now.toISOString();
+        currentTime.textContent = new Intl.DateTimeFormat("ja-JP", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hourCycle: "h23",
+        }).format(now);
+    }
+
     if (hasRequestedTarget && !hasCustomTarget) {
         targetError.hidden = false;
     }
     const formattedTarget = formatTarget(target);
     targetTime.textContent = formattedTarget;
     headingTargetTime.textContent = formattedTarget;
+    renderCurrentTime();
     render();
+    window.setInterval(renderCurrentTime, 1000);
     window.setInterval(render, 100);
 })();

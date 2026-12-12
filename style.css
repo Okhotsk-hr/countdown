@@ -139,9 +139,20 @@ h1 {
 }
 
 .target {
-    margin: 32px 0 0;
+    margin: 8px 0 0;
     color: #cbd5e1;
     font-size: .92rem;
+}
+
+.current-time {
+    margin: 28px 0 0;
+    color: #aab6c9;
+    font-size: .92rem;
+}
+
+.current-time time {
+    color: #f8fafc;
+    font-variant-numeric: tabular-nums;
 }
 
 .target time {
