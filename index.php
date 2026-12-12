@@ -34,6 +34,7 @@
             </div>
         </section>
 
+        <p class="current-time">現在時刻 <time id="current-time">--:--:--</time></p>
         <p class="target">目標時刻 <time id="target-time">----</time></p>
         <p class="finished" id="finished" role="status">設定した時刻になりました。</p>
         <div class="sunrise" aria-hidden="true">
