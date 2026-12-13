@@ -8,6 +8,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <button class="settings-button" id="open-settings" type="button" aria-label="カウントダウンの期限を設定">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"></path>
+            <path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"></path>
+        </svg>
+    </button>
+
     <main>
         <p class="eyebrow">YOUR COUNTDOWN</p>
         <h1><time id="heading-target-time">目標時刻</time>まで、あと</h1>
@@ -42,6 +49,19 @@
             <div class="horizon"></div>
         </div>
     </main>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+        <form id="deadline-form">
+            <h2 id="settings-title">期限を設定</h2>
+            <label for="deadline-input">カウントダウンの期限</label>
+            <input id="deadline-input" name="deadline" type="datetime-local" required>
+            <p class="settings-error" id="settings-error" role="alert" hidden></p>
+            <div class="settings-actions">
+                <button class="settings-cancel" id="close-settings" type="button">キャンセル</button>
+                <button class="settings-save" type="submit">設定する</button>
+            </div>
+        </form>
+    </dialog>
 
     <script src="countdown.js" defer></script>
 </body>
