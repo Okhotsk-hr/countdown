@@ -7,6 +7,12 @@
     const targetTime = document.getElementById("target-time");
     const headingTargetTime = document.getElementById("heading-target-time");
     const targetError = document.getElementById("target-error");
+    const settingsButton = document.getElementById("open-settings");
+    const settingsDialog = document.getElementById("settings-dialog");
+    const closeSettingsButton = document.getElementById("close-settings");
+    const deadlineForm = document.getElementById("deadline-form");
+    const deadlineInput = document.getElementById("deadline-input");
+    const settingsError = document.getElementById("settings-error");
     const finished = document.getElementById("finished");
     const params = new URLSearchParams(window.location.search);
     const requestedDate = params.get("date");
@@ -14,7 +20,7 @@
     const hasRequestedTarget = requestedDate !== null || requestedTime !== null;
     const parsedTarget = parseTarget(requestedDate, requestedTime);
     let target = parsedTarget || getNextSix();
-    const hasCustomTarget = hasRequestedTarget && parsedTarget !== null;
+    let hasCustomTarget = hasRequestedTarget && parsedTarget !== null;
     let hasFinished = false;
 
     function parseTarget(dateValue, timeValue) {
@@ -84,6 +90,11 @@
         return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日 ${date.getHours()}時${pad(date.getMinutes())}分`;
     }
 
+    function formatInputValue(date) {
+        const pad = (value) => String(value).padStart(2, "0");
+        return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    }
+
     function renderCurrentTime() {
         const now = new Date();
         currentTime.dateTime = now.toISOString();
@@ -94,6 +105,37 @@
             hourCycle: "h23",
         }).format(now);
     }
+
+    settingsButton.addEventListener("click", () => {
+        deadlineInput.value = formatInputValue(target);
+        settingsError.hidden = true;
+        settingsDialog.showModal();
+    });
+
+    closeSettingsButton.addEventListener("click", () => {
+        settingsDialog.close();
+    });
+
+    deadlineForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const selectedTarget = new Date(deadlineInput.value);
+        if (Number.isNaN(selectedTarget.getTime()) || selectedTarget.getTime() <= Date.now()) {
+            settingsError.textContent = "現在より後の日時を選択してください。";
+            settingsError.hidden = false;
+            return;
+        }
+
+        target = selectedTarget;
+        hasCustomTarget = true;
+        hasFinished = false;
+        const formattedTarget = formatTarget(target);
+        targetTime.textContent = formattedTarget;
+        headingTargetTime.textContent = formattedTarget;
+        targetError.hidden = true;
+        finished.style.display = "none";
+        settingsDialog.close();
+        render();
+    });
 
     if (hasRequestedTarget && !hasCustomTarget) {
         targetError.hidden = false;
